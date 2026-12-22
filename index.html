@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0612">
+<title>Homelab GRC, le projet de Guillaume Richert</title>
+<meta name="description" content="Un système d'information sécurisé, construit et exploité à la maison : progression, décisions de sécurité et preuves.">
+<meta property="og:title" content="Homelab GRC">
+<meta property="og:description" content="Un système d'information sécurisé, construit et exploité à la maison : progression, décisions et preuves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ekksoz.github.io/">
+<meta property="og:image" content="https://ekksoz.github.io/partage.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="donnees.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#missions">Aller au contenu</a>
+
+<header class="hero">
+  <nav class="cadre nav" aria-label="Sections">
+    <a href="#missions">Missions</a>
+    <a href="#decisions">Décisions</a>
+    <a href="#routage">Données et IA</a>
+    <a href="#preuve">Preuve</a>
+    <a href="#methode">Méthode</a>
+    <a href="#fiches">Fiches</a>
+    <a href="#suite">Suite</a>
+  </nav>
+  <div class="tete">
+    <div class="plaque">
+      <h1 data-texte="Homelab GRC">Homelab GRC</h1>
+      <p>Je construis et j'exploite chez moi un système d'information sécurisé. Chaque tour est une étape du projet : elle s'allume quand l'étape est terminée.</p>
+      <p class="signature"><b>Guillaume Richert</b> <a href="https://www.linkedin.com/in/guillaumerichert/">LinkedIn</a> <a href="https://github.com/Ekksoz">GitHub</a></p>
+      <p class="cible">Master en sécurité des systèmes d'information. Je vise un poste en gouvernance.</p>
+    </div>
+    <aside class="suivi" aria-label="Mission en cours">
+      <a id="suivi-titre" href="#missions"></a>
+      <ul id="suivi-liste"></ul>
+      <div class="jauge" aria-hidden="true"><i id="jauge"></i></div>
+      <p id="suivi-compte"></p>
+    </aside>
+  </div>
+  <div class="ville" id="ville">
+    <div class="ville-large">
+      <canvas id="toile" role="img" aria-label="Ville de nuit où chaque tour représente une étape du projet"></canvas>
+      <div class="quartiers" id="quartiers"></div>
+      <div class="scan" id="scan" hidden><b></b><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="cadre commandes">
+    <div class="filtres" id="filtres" role="group" aria-label="Repérer les tours par état"></div>
+    <button type="button" class="bouton" id="pause">Arrêter l'animation</button>
+  </div>
+</header>
+
+<main>
+  <section class="cadre" id="missions">
+    <div class="entete">
+      <h2>Missions</h2>
+      <p class="compte"><strong id="closes"></strong><span>étapes closes<br>sur <span id="total"></span></span></p>
+      <p id="note-compte"></p>
+    </div>
+    <div class="missions" id="phases"></div>
+    <noscript><p>La progression s'affiche avec JavaScript. Trois phases sur sept sont construites, la quatrième est en cours.</p></noscript>
+  </section>
+
+  <section class="fond-panneau" id="decisions">
+    <div class="cadre">
+      <h2>Mes décisions</h2>
+      <p class="chapeau">Trois choix de sécurité que j'ai tranchés, et ce que j'ai écarté.</p>
+      <div class="decisions">
+        <article>
+          <h3>Quelles données confier à une IA ?</h3>
+          <p>Les offres gratuites se paient souvent en données. J'ai donc classé les miennes avant d'ouvrir la passerelle vers les modèles.</p>
+          <ul>
+            <li class="retenu"><b>Retenu</b> Le confidentiel reste sur une IA locale</li>
+            <li><b>Écarté</b> Appeler chaque fournisseur directement</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Un SMSI complet pour une personne seule ?</h3>
+          <p>J'ai constaté que la documentation s'accumulait sans être relue : elle ne protégeait rien. J'ai gardé les règles, la trace des décisions et les essais.</p>
+          <ul>
+            <li class="retenu"><b>Retenu</b> Des bonnes pratiques, vérifiées</li>
+            <li><b>Écarté</b> Un SMSI piloté en continu</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Comment accéder aux services à distance ?</h3>
+          <p>C'était ma contrainte de départ : rien ne doit être exposé sur Internet.</p>
+          <ul>
+            <li class="retenu"><b>Retenu</b> Un réseau privé chiffré</li>
+            <li><b>Écarté</b> Un port ouvert sur la box</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="routage">
+    <div class="cadre routage">
+      <div>
+        <h2>La donnée décide de sa destination</h2>
+        <p class="chapeau">Plus une information est sensible, moins elle circule. Envoyez une donnée pour voir quelle IA peut la traiter.</p>
+        <div class="classes" id="classes" role="group" aria-label="Classe de la donnée à envoyer">
+          <button type="button" data-c="0" aria-pressed="true"><b>C0 Public</b> Textes officiels, actualités</button>
+          <button type="button" data-c="1" aria-pressed="false"><b>C1 Interne</b> Notes, documentation technique</button>
+          <button type="button" data-c="2" aria-pressed="false"><b>C2 Confidentiel</b> Données personnelles, normes sous licence</button>
+          <button type="button" data-c="3" aria-pressed="false"><b>C3 Secret</b> Mots de passe, clés</button>
+        </div>
+      </div>
+      <div class="schema">
+        <svg viewBox="0 30 400 240" id="reseau" data-c="0" aria-hidden="true">
+          <path id="v0" class="voie" d="M62 150H136"/>
+          <path id="v1" class="voie" d="M228 150H250L276 72H300"/>
+          <path id="v2" class="voie" d="M228 150H250L276 228H300"/>
+          <g class="noeud source"><path d="M8 128H52L62 138V172H8Z"/><text x="35" y="157" id="t-source">C0</text></g>
+          <g class="noeud"><path d="M136 112H216L228 124V188H136Z"/><text x="182" y="155">Passerelle</text></g>
+          <g class="noeud" id="n1"><path d="M300 44H382L392 54V100H300Z"/><text x="346" y="70">IA locale</text><text class="v" x="346" y="89" id="d1"></text></g>
+          <g class="noeud" id="n2"><path d="M300 200H382L392 210V256H300Z"/><text x="346" y="226">IA cloud</text><text class="v" x="346" y="245" id="d2"></text></g>
+          <g id="paquets"></g>
+        </svg>
+        <p id="verdict" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="affiche" id="preuve">
+    <div class="cadre">
+      <h2>Une mesure compte quand un essai la prouve</h2>
+      <div class="record">
+        <p class="chrono">45 min</p>
+        <div>
+          <h3>Pour reconstruire le serveur principal</h3>
+          <p>Environ 45 minutes, à partir du code et des sauvegardes, pour un objectif de deux heures. Essai du 19 novembre 2026.</p>
+          <p><b>Limite :</b> sur une machine virtuelle, pas sur un ordinateur de remplacement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre" id="methode">
+    <h2>Comment je travaille</h2>
+    <div class="methode">
+      <ul>
+        <li>J'installe les machines et les systèmes.</li>
+        <li>J'écris une partie de l'automatisation Ansible, et je me fais guider sur le plus complexe.</li>
+        <li>Je déploie, je teste et je dépanne.</li>
+        <li>Je relis les changements avant de les mettre en service.</li>
+      </ul>
+      <div class="binome">
+        <h3>Claude, mon binôme IA</h3>
+        <p>Il propose des options, rédige la documentation et une partie du code. J'apporte mes contraintes et mes idées, je vérifie de mon côté que la solution convient, puis je tranche.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fond-panneau" id="fiches">
+    <div class="cadre">
+      <h2>Comprendre, pas recopier</h2>
+      <p class="chapeau">À chaque étape, je demande à Claude une fiche sur les notions en jeu : les mots à connaître, le mécanisme, l'essentiel à retenir, puis des questions pour vérifier que j'ai compris. J'en ai déjà 36, dont celles-ci.</p>
+    <ul class="arbre">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v6H3zM3 13h18v6H3zM6.500 8h2M6.500 16h2"/></svg><h3>Automatiser un serveur</h3><p>Debian, Ansible, Docker, PostgreSQL</p><ul class="fiches"><li>Ansible et idempotence</li><li>Conteneurs</li><li>systemd</li><li>Scripts shell</li></ul></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8.500 11V7a3.500 3.500 0 0 1 7 0v4M12 15v2.500"/></svg><h3>Fermer le réseau</h3><p>Tailscale, Caddy, CoreDNS</p><ul class="fiches"><li>DNS et DNSSEC</li><li>Certificats</li><li>Pare-feu et Docker</li><li>MFA et passkeys</li></ul></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500M12 8v4.500l3 2"/></svg><h3>Sauvegarder et reconstruire</h3><p>restic, Proxmox VE</p><ul class="fiches"><li>Sauvegarde chiffrée</li><li>Continuité et reprise</li><li>Santé des disques</li><li>Stockage Linux</li></ul></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 2v5M14 2v5M10 17v5M14 17v5M2 10h5M2 14h5M17 10h5M17 14h5"/></svg><h3>Faire tourner une IA chez soi</h3><p>Ollama, Open WebUI, LiteLLM</p><ul class="fiches"><li>Passerelle d'IA</li><li>Inférence locale et mémoire</li></ul></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l2.500-7 5 14 2.500-7h5"/></svg><h3>Surveiller et s'informer</h3><p>Gatus, Beszel, ntfy, Miniflux</p><ul class="fiches"><li>Supervision</li><li>HTTP</li><li>Textes de l'UE par SPARQL</li></ul></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><h3>Protéger le code</h3><p>GitHub Actions, Renovate, gitleaks, SOPS</p><ul class="fiches"><li>Git et hooks</li><li>Clés SSH et signature</li><li>Chiffrement des secrets</li><li>Chaîne d'approvisionnement</li></ul></li>
+    </ul>
+    </div>
+  </section>
+
+  <section id="suite">
+    <div class="cadre deux">
+      <div>
+        <h2>Dernières avancées</h2>
+        <ol class="fil" id="avancees"></ol>
+      </div>
+      <div>
+        <h2>Et ensuite</h2>
+        <ol class="fil a-venir" id="prochaines"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cadre">
+    <p>Guillaume Richert, en recherche d'un poste en gouvernance de la sécurité.</p>
+    <p class="liens"><a href="https://www.linkedin.com/in/guillaumerichert/">LinkedIn</a> <a href="https://github.com/Ekksoz">GitHub</a></p>
+    <p>Le dépôt technique reste privé : ce site ne publie ni adresse, ni version, ni faiblesse connue.</p>
+  </div>
+</footer>
+</body>
+</html>
