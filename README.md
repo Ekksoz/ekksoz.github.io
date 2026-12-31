@@ -8,6 +8,7 @@ Aucun traceur, aucune ressource tierce, aucune dépendance à installer.
 Tout se passe dans `donnees.js` :
 
 1. Une étape avance : remplacer son état (`"prevu"`, `"encours"`, `"fait"` ou `"ecarte"`). La ville, les missions et le suivi en haut de page se mettent à jour.
+   Quand une phase se termine ou s'ouvre, changer aussi son texte `quand`.
 2. Une nouveauté : ajouter une ligne en tête d'`AVANCEES`.
 3. Une prochaine étape change : modifier `SUITE`.
 4. Changer `ETAT_AU`, relire avec la liste ci-dessous, commiter sur `main`.

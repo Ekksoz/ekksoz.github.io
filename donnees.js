@@ -7,7 +7,7 @@
 const ETAT_AU = "14 décembre 2026";
 
 const PHASES = [
-  { nom: "Cadrage", titre: "Cadrage et préparation", quand: "Close le 30 octobre 2026",
+  { nom: "Cadrage", titre: "Cadrage et préparation", but: "Décider et préparer avant d'installer.", quand: "Close le 30 octobre 2026",
     critere: "Décisions consignées, inventaire complet et versionné.",
     etapes: [
       ["Poste d'administration et dépôt", "fait"],
@@ -20,7 +20,7 @@ const PHASES = [
       ["Première revue des décisions", "fait"],
       ["Mesure de consommation", "fait"],
     ] },
-  { nom: "Socle", titre: "Socle reproductible", quand: "Close le 19 novembre 2026",
+  { nom: "Socle", titre: "Socle reproductible", but: "Un serveur sécurisé, sauvegardé, et que je sais reconstruire.", quand: "Close le 19 novembre 2026",
     critere: "Serveur reconstruit en moins de deux heures, restauration testée, aucun service exposé.",
     etapes: [
       ["Installation du système", "fait"],
@@ -36,7 +36,7 @@ const PHASES = [
       ["Contrôles automatiques et mises à jour", "fait"],
       ["Reconstruction chronométrée", "fait"],
     ] },
-  { nom: "Veille", titre: "Veille augmentée", quand: "Construite le 6 décembre 2026",
+  { nom: "Veille", titre: "Veille augmentée", but: "Recevoir chaque matin l'actualité cyber et réglementaire, triée et résumée.", quand: "Construite le 6 décembre 2026",
     critere: "Deux semaines de synthèses utiles, sans aucune dépense.",
     etapes: [
       ["Passerelle d'IA", "fait"],
@@ -51,10 +51,10 @@ const PHASES = [
       ["Politique d'accès réservée au propriétaire", "fait"],
       ["Interface d'administration de la passerelle", "fait"],
       ["Textes de l'Union européenne", "fait"],
-      ["Observation pendant deux semaines", "encours"],
+      ["Essai de la veille sur deux semaines", "encours"],
       ["Exercice sur table : vol ou perte du serveur", "prevu"],
     ] },
-  { nom: "IA locale", titre: "Forge d'IA locale", quand: "En cours",
+  { nom: "IA locale", titre: "IA locale", but: "Utiliser une IA chez moi, sans envoyer mes données à un fournisseur.", quand: "En cours",
     critere: "Réponse d'un modèle local depuis le téléphone, consommation réelle mesurée.",
     etapes: [
       ["Accès à la carte graphique", "fait"],
@@ -65,10 +65,10 @@ const PHASES = [
       ["Bascule de système en une commande", "ecarte"],
       ["Jeu d'évaluation de 38 questions", "fait"],
       ["Machine de renfort", "fait"],
-      ["Banc d'essai et choix des modèles", "encours"],
-      ["Consommation réelle", "prevu"],
+      ["Comparatif des modèles d'IA", "encours"],
+      ["Mesure de la consommation électrique", "prevu"],
     ] },
-  { nom: "Assistant", titre: "Assistant documentaire et tuteur", quand: "Cible : janvier 2027",
+  { nom: "Assistant", titre: "Assistant documentaire et tuteur", but: "Interroger mes cours et mes normes, avec les sources.", quand: "Cible : janvier 2027",
     critere: "80 % de réponses justes et sourcées sur le jeu d'évaluation.",
     etapes: [
       ["Corpus classé, avec sources et licences", "prevu"],
@@ -77,7 +77,7 @@ const PHASES = [
       ["Évaluation rejouée à chaque réglage", "prevu"],
       ["Tuteur et quiz", "prevu"],
     ] },
-  { nom: "Agents", titre: "Identités et agents", quand: "Cible : février 2027",
+  { nom: "Agents", titre: "Identités et agents", but: "Contrôler qui accède à quoi, humains comme agents IA.", quand: "Cible : février 2027",
     critere: "Tout derrière une authentification unique, aucun agent n'écrit sans validation humaine.",
     etapes: [
       ["Authentification unique et passkeys", "prevu"],
@@ -88,7 +88,7 @@ const PHASES = [
       ["Tests d'injection de prompt", "prevu"],
       ["Écran d'activité des agents", "prevu"],
     ] },
-  { nom: "Risques", titre: "Analyse de risques et labo SOC", quand: "Cible : avril 2027",
+  { nom: "Risques", titre: "Analyse de risques et labo SOC", but: "Analyser les risques du système et m'entraîner à la détection.", quand: "Cible : avril 2027",
     critere: "Étude EBIOS RM rédigée.",
     etapes: [
       ["Analyse de risques EBIOS RM", "prevu"],
@@ -99,7 +99,7 @@ const PHASES = [
 
 /* Du plus récent au plus ancien : le site affiche les trois premières. */
 const AVANCEES = [
-  ["2026-12-14", "La forge se réveille à la demande", "Un message la rallume en 50 secondes environ."],
+  ["2026-12-14", "Le serveur d'IA se réveille à la demande", "Un message le rallume en 50 secondes environ."],
   ["2026-12-12", "38 questions pour juger les modèles d'IA", "RGPD, NIS2, règlement sur l'IA, ISO 27001, avec des pièges."],
   ["2026-12-09", "Première réponse de l'IA locale", "Depuis le téléphone, sans accès à Internet pour l'interface."],
   ["2026-12-06", "La veille quotidienne est construite", "Deux semaines d'observation doivent confirmer son utilité."],

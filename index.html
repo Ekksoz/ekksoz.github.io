@@ -23,7 +23,7 @@
 
 <header class="hero">
   <nav class="cadre nav" aria-label="Sections">
-    <a href="#missions">Missions</a>
+    <a href="#missions">Avancement</a>
     <a href="#decisions">Décisions</a>
     <a href="#routage">Données et IA</a>
     <a href="#preuve">Preuve</a>
@@ -39,6 +39,7 @@
       <p class="cible">Master en sécurité des systèmes d'information. Je vise un poste en gouvernance.</p>
     </div>
     <aside class="suivi" aria-label="Mission en cours">
+      <p id="suivi-intro"></p>
       <a id="suivi-titre" href="#missions"></a>
       <ul id="suivi-liste"></ul>
       <div class="jauge" aria-hidden="true"><i id="jauge"></i></div>
@@ -53,6 +54,7 @@
     </div>
   </div>
   <div class="cadre commandes">
+    <p class="aide">Cliquez sur une tour ou un quartier pour voir le détail. <span>Faites glisser la ville pour voir la suite.</span></p>
     <div class="filtres" id="filtres" role="group" aria-label="Repérer les tours par état"></div>
     <button type="button" class="bouton" id="pause">Arrêter l'animation</button>
   </div>
@@ -61,7 +63,7 @@
 <main>
   <section class="cadre" id="missions">
     <div class="entete">
-      <h2>Missions</h2>
+      <h2>Avancement du projet</h2>
       <p class="compte"><strong id="closes"></strong><span>étapes closes<br>sur <span id="total"></span></span></p>
       <p id="note-compte"></p>
     </div>

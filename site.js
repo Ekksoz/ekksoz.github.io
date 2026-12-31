@@ -15,12 +15,13 @@ const estClose = ([, etat]) => etat === "fait" || etat === "ecarte";
 const etatPhase = (p) => p.etapes.every(estClose) ? "close" : p.etapes.every(([, e]) => e === "prevu") ? "prevu" : "encours";
 const toutes = PHASES.flatMap((p) => p.etapes);
 const closes = toutes.filter(estClose).length;
+const faites = toutes.filter(([, e]) => e === "fait").length;
 const ecartees = toutes.filter(([, e]) => e === "ecarte").length;
 
 $("closes").textContent = closes;
 $("total").textContent = toutes.length;
-$("note-compte").textContent = `État au ${ETAT_AU}. ${ecartees} étapes ont été écartées. Le détail des phases à venir peut encore changer.`;
-$("toile").setAttribute("aria-label", `Ville de nuit où chaque tour est une étape du projet : ${closes} étapes closes sur ${toutes.length}. Le détail suit dans la section Progression.`);
+$("note-compte").textContent = `État au ${ETAT_AU} : ${faites} terminées et ${ecartees} écartées. Le détail des phases à venir peut encore changer.`;
+$("toile").setAttribute("aria-label", `Ville de nuit où chaque tour est une étape du projet : ${closes} étapes closes sur ${toutes.length}. Le détail suit dans la section Avancement.`);
 
 const boite = (etat) => { const c = balise("span", `case e-${etat}`); c.setAttribute("aria-hidden", "true"); return c; };
 const choisies = [];
@@ -35,7 +36,7 @@ PHASES.forEach((p, i) => {
   const corps = balise("div", "objectifs");
   corps.id = `objectifs-${i}`;
   const critere = balise("p", "critere");
-  critere.append(balise("b", "", "Critère de sortie : "), p.critere);
+  critere.append(balise("b", "", "Terminé quand : "), p.critere);
   const ul = balise("ul");
   p.etapes.forEach(([t, e], n) => {
     const li = balise("li", `e-${e}`);
@@ -43,7 +44,7 @@ PHASES.forEach((p, i) => {
     li.append(boite(e), balise("span", "", t), balise("span", "", LIBELLES[e]));
     ul.append(li);
   });
-  corps.append(balise("h3", "", p.titre), balise("p", "quand", p.quand), critere, ul);
+  corps.append(balise("h3", "", p.titre), balise("p", "quand", p.quand), balise("p", "but", p.but), critere, ul);
   b.addEventListener("click", () => choisir(i));
   $("phases").append(b, corps);
   choisies.push([b, corps]);
@@ -55,7 +56,11 @@ function choisir(i, neuf = true) {
     corps.classList.toggle("neuf", neuf && n === i);
   });
 }
-const courante = Math.max(0, PHASES.findLastIndex((p) => etatPhase(p) === "encours"));
+/* Phase en cours ; entre deux phases, la prochaine à ouvrir ; à la fin du projet, la dernière. */
+const enCours = PHASES.findLastIndex((p) => etatPhase(p) === "encours"), suivante = PHASES.findIndex((p) => etatPhase(p) === "prevu");
+const courante = enCours >= 0 ? enCours : suivante >= 0 ? suivante : PHASES.length - 1;
+$("suivi-intro").textContent = enCours >= 0 ? "En ce moment, je travaille sur :" : suivante >= 0 ? "Prochaine phase :" : "Projet terminé :";
+$("phases").style.setProperty("--phases", PHASES.length);
 choisir(courante, false);
 function ouvrir(i) {
   choisir(i);
@@ -72,7 +77,7 @@ PHASES[courante].etapes.filter((e) => !estClose(e)).slice(0, 3).forEach(([t, e])
   li.append(boite(e), balise("span", "", t));
   $("suivi-liste").append(li);
 });
-$("suivi-compte").textContent = `${closes} étapes closes sur ${toutes.length}`;
+$("suivi-compte").textContent = `Projet entier : ${closes} étapes closes sur ${toutes.length}`;
 requestAnimationFrame(() => requestAnimationFrame(() => { $("jauge").style.width = `${100 * closes / toutes.length}%`; }));
 
 /* ---------- Avancées et suite ---------- */
@@ -134,11 +139,12 @@ function batir() {
     const debut = pos, n = p.etapes.length;
     p.etapes.forEach(([nom, etat], j) => {
       const centre = 1 - Math.abs((j + .5) / n - .5) * 1.1;
-      const h = etat === "ecarte" ? sol * .17 : sol * (.24 + centre * .3 + r() * .3);
+      const h = etat === "encours" ? sol * .6 : etat === "ecarte" ? sol * .17 : sol * (.24 + centre * .3 + r() * .3);
       tours.push({ g: pos + pas * .05, d: pos + pas * .95, haut: sol - h, forme: etat === "ecarte" ? 0 : Math.floor(r() * 4), nom, etat, phase: i });
       pos += pas;
     });
     const a = balise("a", `q-${etatPhase(p)}`, p.nom);
+    a.append(balise("small", "", `${p.etapes.filter(estClose).length} sur ${n}`));
     a.href = `#phase-${i}`;
     a.style.left = `${debut}px`; a.style.width = `${pos - debut}px`;
     a.addEventListener("click", (e) => { e.preventDefault(); ouvrir(i); });
@@ -186,13 +192,14 @@ function batir() {
       const e = r() > .5 ? "#ff2d48" : "#3be1ff", y = t.haut + 34, h = 50 + r() * 50;
       f.fillStyle = e; f.fillRect(t.d - 5, y, 4, h);
     }
-    if (chantier) {
-      x.strokeStyle = "#febf18"; x.lineWidth = 1.1; x.strokeRect(t.g, t.haut + 24, l, mi - t.haut - 24);
-      x.beginPath();
-      for (let y = mi; y > t.haut + 34; y -= 14) { x.moveTo(t.g, y); x.lineTo(t.d, y - 14); x.moveTo(t.d, y); x.lineTo(t.g, y - 14); }
-      x.stroke();
+    if (chantier) { /* rayures de chantier en haut, étages déjà habités en bas */
+      x.save(); x.beginPath(); x.rect(t.g, t.haut + 24, l, mi - t.haut - 24); x.clip();
+      x.fillStyle = "#febf18"; x.fillRect(t.g, t.haut, l, sol);
+      x.strokeStyle = "#0a0612"; x.lineWidth = 5; x.beginPath();
+      for (let y = t.haut - l; y < mi + l; y += 14) { x.moveTo(t.g - 6, y + l + 6); x.lineTo(t.d + 6, y - 6); }
+      x.stroke(); x.restore();
       x.lineWidth = 2; x.strokeStyle = "#fff"; x.beginPath();
-      x.moveTo(m, mi); x.lineTo(m, t.haut); x.moveTo(m - 14, t.haut + 6); x.lineTo(m + 44, t.haut + 6); x.moveTo(m, t.haut); x.lineTo(m + 40, t.haut + 6); x.moveTo(m + 34, t.haut + 6); x.lineTo(m + 34, t.haut + 32); x.stroke();
+      x.moveTo(m, t.haut + 24); x.lineTo(m, t.haut); x.moveTo(m - 14, t.haut + 6); x.lineTo(m + 40, t.haut + 6); x.moveTo(m, t.haut); x.lineTo(m + 36, t.haut + 6); x.moveTo(m + 31, t.haut + 6); x.lineTo(m + 31, t.haut + 30); x.stroke();
       grues.push([m, t.haut - 2, 0]);
     }
   });
