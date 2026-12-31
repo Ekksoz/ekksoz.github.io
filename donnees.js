@@ -4,7 +4,7 @@
    etat d'une étape : "fait", "encours", "prevu" ou "ecarte" (close sans réalisation).
    Contenu public (C0) : aucun nom de machine, adresse, version, modèle ni faiblesse. */
 
-const ETAT_AU = "14 décembre 2026";
+const ETAT_AU = "31 décembre 2026";
 
 const PHASES = [
   { nom: "Cadrage", titre: "Cadrage et préparation", but: "Décider et préparer avant d'installer.", quand: "Close le 30 octobre 2026",
@@ -99,6 +99,7 @@ const PHASES = [
 
 /* Du plus récent au plus ancien : le site affiche les trois premières. */
 const AVANCEES = [
+  ["2026-12-22", "Ce site est en ligne", "Une page publique à part : le dépôt technique reste privé."],
   ["2026-12-14", "Le serveur d'IA se réveille à la demande", "Un message le rallume en 50 secondes environ."],
   ["2026-12-12", "38 questions pour juger les modèles d'IA", "RGPD, NIS2, règlement sur l'IA, ISO 27001, avec des pièges."],
   ["2026-12-09", "Première réponse de l'IA locale", "Depuis le téléphone, sans accès à Internet pour l'interface."],
