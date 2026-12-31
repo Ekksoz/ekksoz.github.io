@@ -12,11 +12,13 @@
 <meta property="og:description" content="Un système d'information sécurisé, construit et exploité à la maison : progression, décisions et preuves.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ekksoz.github.io/">
-<meta property="og:image" content="https://ekksoz.github.io/partage.png">
+<meta property="og:image" content="https://ekksoz.github.io/partage.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script src="donnees.js" defer></script>
 <script src="site.js" defer></script>
+<script src="ville.js" defer></script>
+<script src="trajet.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#missions">Aller au contenu</a>
@@ -25,15 +27,12 @@
   <nav class="cadre nav" aria-label="Sections">
     <a href="#missions">Avancement</a>
     <a href="#decisions">Décisions</a>
-    <a href="#routage">Données et IA</a>
     <a href="#preuve">Preuve</a>
-    <a href="#methode">Méthode</a>
-    <a href="#fiches">Fiches</a>
     <a href="#suite">Suite</a>
   </nav>
   <div class="tete">
     <div class="plaque">
-      <h1 data-texte="Homelab GRC">Homelab GRC</h1>
+      <h1>Homelab GRC</h1>
       <p>Je construis et j'exploite chez moi un système d'information sécurisé. Chaque tour est une étape du projet : elle s'allume quand l'étape est terminée.</p>
       <p class="signature"><b>Guillaume Richert</b> <a href="https://www.linkedin.com/in/guillaumerichert/">LinkedIn</a> <a href="https://github.com/Ekksoz">GitHub</a></p>
       <p class="cible">Master en sécurité des systèmes d'information. Je vise un poste en gouvernance.</p>
@@ -68,7 +67,7 @@
       <p id="note-compte"></p>
     </div>
     <div class="missions" id="phases"></div>
-    <noscript><p>La progression s'affiche avec JavaScript. Trois phases sur sept sont construites, la quatrième est en cours.</p></noscript>
+    <noscript><p>L'avancement détaillé s'affiche avec JavaScript. Le reste de la page se lit sans.</p></noscript>
   </section>
 
   <section class="fond-panneau" id="decisions">
@@ -165,14 +164,14 @@
   <section class="fond-panneau" id="fiches">
     <div class="cadre">
       <h2>Comprendre, pas recopier</h2>
-      <p class="chapeau">À chaque étape, je demande à Claude une fiche sur les notions en jeu : les mots à connaître, le mécanisme, l'essentiel à retenir, puis des questions pour vérifier que j'ai compris. J'en ai déjà 36, dont celles-ci.</p>
+      <p class="chapeau">À chaque étape, je demande à Claude une fiche sur les notions en jeu : les mots à connaître, le mécanisme, l'essentiel à retenir, puis des questions pour vérifier que j'ai compris. J'en ai déjà 36, sur ces six thèmes.</p>
     <ul class="arbre">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v6H3zM3 13h18v6H3zM6.500 8h2M6.500 16h2"/></svg><h3>Automatiser un serveur</h3><p>Debian, Ansible, Docker, PostgreSQL</p><ul class="fiches"><li>Ansible et idempotence</li><li>Conteneurs</li><li>systemd</li><li>Scripts shell</li></ul></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8.500 11V7a3.500 3.500 0 0 1 7 0v4M12 15v2.500"/></svg><h3>Fermer le réseau</h3><p>Tailscale, Caddy, CoreDNS</p><ul class="fiches"><li>DNS et DNSSEC</li><li>Certificats</li><li>Pare-feu et Docker</li><li>MFA et passkeys</li></ul></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500M12 8v4.500l3 2"/></svg><h3>Sauvegarder et reconstruire</h3><p>restic, Proxmox VE</p><ul class="fiches"><li>Sauvegarde chiffrée</li><li>Continuité et reprise</li><li>Santé des disques</li><li>Stockage Linux</li></ul></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 2v5M14 2v5M10 17v5M14 17v5M2 10h5M2 14h5M17 10h5M17 14h5"/></svg><h3>Faire tourner une IA chez soi</h3><p>Ollama, Open WebUI, LiteLLM</p><ul class="fiches"><li>Passerelle d'IA</li><li>Inférence locale et mémoire</li></ul></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l2.500-7 5 14 2.500-7h5"/></svg><h3>Surveiller et s'informer</h3><p>Gatus, Beszel, ntfy, Miniflux</p><ul class="fiches"><li>Supervision</li><li>HTTP</li><li>Textes de l'UE par SPARQL</li></ul></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><h3>Protéger le code</h3><p>GitHub Actions, Renovate, gitleaks, SOPS</p><ul class="fiches"><li>Git et hooks</li><li>Clés SSH et signature</li><li>Chiffrement des secrets</li><li>Chaîne d'approvisionnement</li></ul></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v6H3zM3 13h18v6H3zM6.500 8h2M6.500 16h2"/></svg><h3>Automatiser un serveur</h3><p>Debian, Ansible, Docker, PostgreSQL</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8.500 11V7a3.500 3.500 0 0 1 7 0v4M12 15v2.500"/></svg><h3>Fermer le réseau</h3><p>Tailscale, Caddy, CoreDNS</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500M12 8v4.500l3 2"/></svg><h3>Sauvegarder et reconstruire</h3><p>restic, Proxmox VE</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 2v5M14 2v5M10 17v5M14 17v5M2 10h5M2 14h5M17 10h5M17 14h5"/></svg><h3>Faire tourner une IA chez soi</h3><p>Ollama, Open WebUI, LiteLLM</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l2.500-7 5 14 2.500-7h5"/></svg><h3>Surveiller et s'informer</h3><p>Gatus, Beszel, ntfy, Miniflux</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><h3>Protéger le code</h3><p>GitHub Actions, Renovate, gitleaks, SOPS</p></li>
     </ul>
     </div>
   </section>
@@ -195,7 +194,7 @@
   <div class="cadre">
     <p>Guillaume Richert, en recherche d'un poste en gouvernance de la sécurité.</p>
     <p class="liens"><a href="https://www.linkedin.com/in/guillaumerichert/">LinkedIn</a> <a href="https://github.com/Ekksoz">GitHub</a></p>
-    <p>Le dépôt technique reste privé : ce site ne publie ni adresse, ni version, ni faiblesse connue.</p>
+    <p>Le dépôt technique reste privé. Ce site ne publie ni adresse ni version, et les protections encore à venir y sont annoncées comme prévues.</p>
   </div>
 </footer>
 </body>

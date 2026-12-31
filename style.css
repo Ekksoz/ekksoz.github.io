@@ -41,19 +41,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav a:hover { color: var(--jaune); }
 .tete { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 3rem; align-items: start; padding-right: max(1.5rem, calc((100vw - 78rem) / 2 + 1.5rem)); }
 .plaque { padding: 2rem 5rem 2rem max(1.5rem, calc((100vw - 78rem) / 2 + 1.5rem)); background: var(--jaune); color: var(--encre); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5rem), calc(100% - 3.5rem) 100%, 0 100%); }
-h1 { position: relative; width: fit-content; margin: 0 0 1rem -.05em; font-size: clamp(2.4rem, 7vw, 6.4rem); font-weight: 900; line-height: .9; letter-spacing: -.035em; white-space: nowrap; }
-h1::before, h1::after { content: attr(data-texte); position: absolute; inset: 0; opacity: 0; }
-h1::before { color: #ff2d48; animation: signal 1.1s steps(1) .3s 1; }
-h1::after { color: #fff; animation: signal 1.1s steps(1) .42s 1 reverse; }
-@keyframes signal {
-  0% { opacity: 1; transform: translateX(-.06em); clip-path: inset(8% 0 72% 0); }
-  18% { transform: translateX(.07em); clip-path: inset(55% 0 20% 0); }
-  36% { transform: translateX(-.03em); clip-path: inset(30% 0 58% 0); }
-  54% { transform: translateX(.1em); clip-path: inset(78% 0 6% 0); }
-  72% { transform: translateX(-.05em); clip-path: inset(42% 0 40% 0); }
-  90% { opacity: 1; transform: translateX(.02em); clip-path: inset(12% 0 80% 0); }
-  100% { opacity: 0; }
-}
+h1 { margin: 0 0 1rem -.05em; font-size: clamp(2.4rem, 7vw, 6.4rem); font-weight: 900; line-height: .9; letter-spacing: -.035em; white-space: nowrap; }
 .plaque .signature { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.1rem; }
 .plaque .cible { max-width: none; margin-top: .7rem; font-weight: 600; }
 .signature b { font-size: 1.2rem; font-weight: 800; }
@@ -175,9 +163,6 @@ main > section { padding-block: clamp(4rem, 8vw, 6.5rem); }
 .arbre > li:last-child::before { display: none; }
 .arbre svg { position: relative; display: block; width: 4.3rem; height: 4.3rem; margin-bottom: 1.4rem; padding: 1.15rem; background: var(--jaune); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); fill: none; stroke: var(--encre); stroke-width: 2.2; }
 .arbre h3 { min-height: 2.6em; }
-.arbre .fiches { margin: .9rem 0 0; padding: 0; list-style: none; }
-.arbre .fiches li { padding: .4rem 0; border-top: 1px solid var(--filet); color: var(--doux); font-size: .92rem; line-height: 1.35; }
-.arbre .fiches li::before { display: none; }
 .arbre p { margin: 0; color: var(--jaune); font: 600 1.1rem/1.35 var(--hud); }
 
 /* Trajet d'une donnée */
@@ -253,6 +238,6 @@ footer a { color: var(--jaune); font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  h1::before, h1::after, .scan, .objectifs li { animation: none !important; }
+  .scan, .objectifs li { animation: none !important; }
   .jauge i { transition: none; }
 }
